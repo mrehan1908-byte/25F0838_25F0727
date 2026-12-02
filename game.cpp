@@ -233,16 +233,16 @@ bool FileManager::findStory(const string& key, DynamicArray<string>& texts) {
     }
     return false;
 }
-// Adds one line to leader/scoreBoard.txt (Detective|Result|Credibility|Turns_Left|Culprit|Date).
+// Adds one line to scoreBoard.txt (Detective|Result|Credibility|Turns_Left|Culprit|Date).
 void FileManager::appendScore(const LeaderboardEntry& entry) {
-    ofstream file("leader/scoreBoard.txt", ios::app);
+    ofstream file("scoreBoard.txt", ios::app);
     file << entry.playerName << "|" << entry.outcome << "|" << entry.credibility << "|"
          << setw(2) << setfill('0') << entry.turnsLeft << setfill(' ') << "|"
          << entry.culprit << "|" << entry.date << "\n";
 }
 void FileManager::loadScores(DynamicArray<LeaderboardEntry>& entries) {
     entries.clear();
-    ifstream file("leader/scoreBoard.txt");
+    ifstream file("scoreBoard.txt");
     string header;
     getline(file, header);
     DynamicArray<string> fields;
